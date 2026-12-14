@@ -1,0 +1,71 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class TodoListManager {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> tasks = new ArrayList<>();
+
+        int choice;
+
+        do {
+            System.out.println("\n----- To-Do List -----");
+            System.out.println("1. Add Task");
+            System.out.println("2. Display Tasks");
+            System.out.println("3. Delete Task");
+            System.out.println("4. Exit");
+
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter task: ");
+                    String task = sc.nextLine();
+
+                    tasks.add(task);
+
+                    System.out.println("Task Added.");
+                    break;
+
+                case 2:
+                    if (tasks.isEmpty()) {
+                        System.out.println("No Tasks Available.");
+                    } else {
+                        System.out.println("Tasks:");
+
+                        for (int i = 0; i < tasks.size(); i++) {
+                            System.out.println((i + 1) + ". " + tasks.get(i));
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter task number to delete: ");
+                    int number = sc.nextInt();
+
+                    if (number >= 1 && number <= tasks.size()) {
+                        tasks.remove(number - 1);
+                        System.out.println("Task Deleted.");
+                    } else {
+                        System.out.println("Invalid Task Number.");
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Program Ended.");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice.");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
